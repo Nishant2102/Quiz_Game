@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <string.h>
 
 
 int generalKnowledge();
@@ -197,19 +198,20 @@ int main()
     clearScreen();
     printf("\t\t\t\t\t\t\tWELCOME TO QUIZ COMPETITION\n");
     printf("Enter your name: ");
-    fgets(name, sizeof(name), stdin);
+    if (!fgets(name, sizeof name, stdin)) return 1;
+    name[strcspn(name, "\r\n")] = 0;
     clearScreen();
     printf("Please enter your age-");
-    scanf("%d", &age);
+    if (scanf("%d", &age) != 1 || age < 0) return 1;
    // storeParticipantData(name, finalscore);
     clearScreen();
     if (age > (15))
     {
-        printf("we would recommned you to play level 2 of the quiz.\n\n");
+        printf("we would recommend you to play level 2 of the quiz.\n\n");
     }
     else
     {
-        printf("we would recommned you to play level 1 of the quiz\n\n");
+        printf("we would recommend you to play level 1 of the quiz\n\n");
     }
      //storeParticipantData(name, finalscore);
 
@@ -221,7 +223,7 @@ int main()
     printf("RULE6: PRESS S TO START THE QUIZ\n");
     printf("RULE7: PRESS E TO EXIT THE QUIZ\n");
     printf("RULE8: PRESS ENTER TO CONTINUE\n");
-    printf("RULE9: YOU WILL HAVE 10 SECONDS TO ANSWER EACH QUESTION.AFTER 10 SECONDS YOUR RESPONCE WILL NOT BE EVALUATED IN THE FINAL SCORE.\n");
+    printf("RULE9: YOU WILL HAVE 10 SECONDS TO ANSWER EACH QUESTION.AFTER 10 SECONDS YOUR RESPONSE WILL NOT BE EVALUATED IN THE FINAL SCORE.\n");
 
 
     char input;
@@ -232,7 +234,7 @@ int main()
         clearScreen();
         finalscore = maingame();
         clearScreen();
-        printf("%syour final Score is: %d", name, finalscore);
+        printf("%s, your final score is %d\n", name, finalscore);
        storeParticipantData(name, finalscore);
     }
     else if (input == 'E' || input == 'e')
@@ -245,7 +247,6 @@ int main()
         printf("Invalid input");
     }
     return 0;
-   storeParticipantData(name, finalscore);
 }
 
 
