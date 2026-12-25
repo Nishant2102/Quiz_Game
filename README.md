@@ -1,10 +1,10 @@
-# Timed quiz in C
+# Quiz game
 
-Choose history, geography or general knowledge and one of two difficulty levels. Answers are scored locally.
+A command-line quiz I wrote in C. Pick history, geography or general knowledge, then choose one of two levels.
 
 ```bash
 gcc -std=c11 Quiz_game.c -o quiz
 ./quiz
 ```
 
-Enter a display name and age, then press S to start or E to exit. Use a nickname for practice. The program appends completed scores to a local score.txt file that Git ignores.
+Enter a nickname and your age. Press `S` to play or `E` to quit. The game appends your score to `score.txt` in the current folder.
